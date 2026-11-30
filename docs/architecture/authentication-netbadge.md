@@ -34,18 +34,20 @@ This makes Drupal/SimpleSAMLphp treat the request as secure so that
 
 ## Session cookie scope (shared with other sites)
 
-Library production sets the SimpleSAMLphp session cookie `SimpleSAMLSessionID` with
-`SIMPLESAML_COOKIE_DOMAIN=library.virginia.edu` (`terraform-infrastructure`,
+Library production sets the SimpleSAMLphp session cookie `SimpleSAMLSessionID` (and the auth-token
+cookie `SimpleSAMLAuthToken`) with `SIMPLESAML_COOKIE_DOMAIN=library.virginia.edu` (`terraform-infrastructure`,
 `library.virginia.edu/production/ansible/container_0.env.managed`). Browsers store that as
-`.library.virginia.edu`, so the cookie is sent to **every** `*.library.virginia.edu` host,
+`.library.virginia.edu`, so the cookies are sent to **every** `*.library.virginia.edu` host,
 not just this site.
 
 **Effect on other apps:** another SimpleSAMLphp app on a subdomain that also uses the default
 cookie name receives this cookie first or alongside its own. PHP uses the first cookie of a
 given name, so anyone logged in to both sites gets the wrong session and loops between the
 app and NetBadge. This broke NetBadge on DSF production on 2026-11-23, after its Drupal 11
-cutover. It was fixed by giving DSF its own cookie name (`DSFSimpleSAMLSessionID`) in
-`terraform-infrastructure`. A private window worked; a normal profile that had logged in to
+cutover. It was fixed by giving DSF its own cookie names (`DSFSimpleSAMLSessionID` and
+`DSFSimpleSAMLAuthToken`) in `terraform-infrastructure`. Both are needed: SimpleSAMLphp compares the
+auth-token cookie with the session and rejects the session (`Invalid AuthToken cookie`) when a
+same-named cookie from another app is sent first. A private window worked; a normal profile that had logged in to
 the Library site did not. DSF's own cookie is host-only, so DSF does not disturb Library.
 
 **Rules for now:**
@@ -53,7 +55,7 @@ the Library site did not. DSF's own cookie is host-only, so DSF does not disturb
 - Do not change Library's cookie name or domain without a review: it signs every user out
   and other apps may rely on the shared scope (for example between `www.` and the apex).
 - Any new SimpleSAMLphp app under `*.library.virginia.edu` needs its own
-  `session.cookie.name`.
+  `session.cookie.name` and its own `session.authtoken.cookiename`.
 
 **Follow-up:** during the Library Drupal 11 work, decide whether to narrow this cookie to the
 Library host or give it a unique name, and test it on staging. Tracked in the Drupal 11 plan
