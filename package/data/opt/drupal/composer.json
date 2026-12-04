@@ -9,13 +9,13 @@
         "chat": "https://www.drupal.org/node/31,4178"
     },
     "repositories": {
-        "0": {
-            "type": "composer",
-            "url": "https://packages.drupal.org/8"
-        },
         "uvalib-save-all-nodes": {
             "type": "vcs",
             "url": "https://github.com/uvalib/save_all_nodes"
+        },
+        "0": {
+            "type": "composer",
+            "url": "https://packages.drupal.org/8"
         }
     },
     "require": {

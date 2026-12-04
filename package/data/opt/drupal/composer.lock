@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9f3aa8aa2794fa819c3346bb8477bde0",
+    "content-hash": "503e00db5785694a7874924d3cbd4525",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -5164,12 +5164,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/uvalib/save_all_nodes.git",
-                "reference": "9e9eb37f2a0127071bc78116cb818345fd5833d4"
+                "reference": "7c719f0c60401da467878f1699b23bb69d70a012"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/uvalib/save_all_nodes/zipball/9e9eb37f2a0127071bc78116cb818345fd5833d4",
-                "reference": "9e9eb37f2a0127071bc78116cb818345fd5833d4",
+                "url": "https://api.github.com/repos/uvalib/save_all_nodes/zipball/7c719f0c60401da467878f1699b23bb69d70a012",
+                "reference": "7c719f0c60401da467878f1699b23bb69d70a012",
                 "shasum": ""
             },
             "require": {
@@ -5194,7 +5194,7 @@
                 "issues": "https://www.drupal.org/project/issues/save_all_nodes",
                 "source": "https://git.drupalcode.org/project/save_all_nodes"
             },
-            "time": "2026-11-12T18:28:17+00:00"
+            "time": "2026-12-04T18:25:01+00:00"
         },
         {
             "name": "drupal/scheduler",
