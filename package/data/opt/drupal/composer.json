@@ -85,7 +85,6 @@
         "drupal/webform_options_custom": "^6",
         "drupal/webform_rest": "^4.0",
         "drupal/weight": "^3.6",
-        "drupal/workflow": "^2.1",
         "drush/drush": "^13",
         "guzzlehttp/guzzle": "^6.5|^7.0.1",
         "phpmailer/phpmailer": "^7.0",
