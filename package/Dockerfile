@@ -1,14 +1,16 @@
 
 # build the target container
 #
-# PHP2Shell (PHP 8.4.27 or later) and the Drupal core security releases (SA-CORE-2026-014, -017, -018, -019;
-# core 10.6.23, then Drupal 11.4.14). This pinned tag carries a patched PHP; the base image's own Drupal version does not
+# PHP2Shell (PHP 8.4.27 or later), then GHSA-8w5p-3fr7-83xp / CVE-2026-128988 (PHP 8.4.29 or later), and the Drupal
+# core security releases (SA-CORE-2026-014, -017, -018, -019; core 10.6.23, then Drupal 11.4.14; SA-CORE-2026-020 in 11.4.15).
+# Pin a tag Docker still rebuilds: once a newer core ships, the old core's tag stops getting PHP releases (11.4.14 stayed on
+# PHP 8.4.28). This pinned tag carries a patched PHP; the base image's own Drupal version does not
 # matter, because core is installed from composer.lock below (keep the two in step). Docker Hub is used directly as a precaution: the
 # ECR public mirror trails Docker Hub at times (and rate-limits anonymous reads), and at the time
 # of writing it was not confirmed to have this tag. The mirror's digests for this tag have since
 # matched Docker Hub's; ./scripts/check-php-base-image.sh --verify compares the two. Moving back
 # to public.ecr.aws/docker/library is fine when it does.
-FROM docker.io/library/drupal:11.4.14-php8.4-apache
+FROM docker.io/library/drupal:11.4.15-php8.4-apache
 
 # simplesamlphp/xml-common (SimpleSAMLphp 2.5, required on Drupal 11) needs ext-bcmath, which the
 # official drupal image does not ship; without it `composer install` fails the platform check.
